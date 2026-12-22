@@ -84,7 +84,7 @@ class OcspExtensionAllowanceValidator(
         rfc5280.id_ce_subjectAltName: Rfc2119Word.MUST_NOT,
         rfc5280.id_ce_subjectKeyIdentifier: Rfc2119Word.SHOULD,
         rfc5280.id_pe_authorityInfoAccess: Rfc2119Word.SHOULD_NOT,
-        rfc5280.id_ce_certificatePolicies: Rfc2119Word.MUST_NOT,
+        rfc5280.id_ce_certificatePolicies: Rfc2119Word.SHOULD_NOT,
         rfc5280.id_ce_cRLDistributionPoints: Rfc2119Word.MUST_NOT,
         rfc6962.id_ce_embeddedSCT: Rfc2119Word.MAY,
     }
@@ -92,6 +92,30 @@ class OcspExtensionAllowanceValidator(
     def __init__(self):
         super().__init__(
             self._EXTENSION_ALLOWANCES, _CODE_CLASSIFIER, Rfc2119Word.SHOULD_NOT
+        )
+
+
+class OcspExtensionCriticalityValidator(common.ExtensionCriticalityValidator):
+    """Validates that the criticality of all extensions conforms with BR 7.1.2.8.2."""
+
+    _CRITICALITY_MAPPING = {
+        rfc5280.id_ce_authorityKeyIdentifier: False,
+        rfc6960.id_pkix_ocsp_nocheck: False,
+        rfc5280.id_ce_keyUsage: True,
+        rfc5280.id_ce_basicConstraints: True,
+        rfc5280.id_ce_subjectKeyIdentifier: False,
+        rfc5280.id_pe_authorityInfoAccess: False,
+        rfc5280.id_ce_certificatePolicies: False,
+        rfc5280.id_ce_cRLDistributionPoints: False,
+        rfc6962.id_ce_embeddedSCT: False,
+    }
+
+    def __init__(self):
+        super().__init__(
+            self._CRITICALITY_MAPPING,
+            _CODE_CLASSIFIER,
+            Rfc2119Word.MUST,
+            Rfc2119Word.MUST,
         )
 
 

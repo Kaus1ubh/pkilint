@@ -29,6 +29,7 @@ ERROR,cabf.invalid_subject_organization_identifier_registration_scheme,Unrecogni
 ERROR,cabf.invalid_subject_organization_identifier_state_province_for_scheme,A state/province has been specified in the subject organizationIdentifier where the Registration Scheme does not permit one.
 ERROR,cabf.invalid_subject_organization_identifier_state_province_format,The specified state/province value does not follow the ISO 3166-2 format.
 ERROR,cabf.name.attribute_value_contains_html_entity,"""BR 7.1.4.2.2: validates that attribute values do not contain HTML entities."""
+ERROR,cabf.name.place_name_contains_structured_data,"Validates that stateOrProvinceName and localityName values do not contain characters used to delimit structured data, such as key-value pairs or JSON. As per BR 7.1.4.2, these attributes contain the Subject's state or province and locality information verified under BR 3.2.2.1, which are plain place names."
 ERROR,cabf.rsa_exponent_prohibited_value,"""For RSA key pairs: the CA SHALL confirm that the value of the public exponent is an odd number equal to 3 or more."""
 ERROR,cabf.rsa_modulus_invalid_length,"""For RSA key pairs the CA SHALL: Ensure that the modulus size, when encoded, is at least 2048 bits; and Ensure that the modulus size, in bits, is evenly divisible by 8"""
 ERROR,cabf.serverauth.aia_duplicate_location,"Validates that all URI locations in the AIA extension are unique, as per BR 7.1.2.10.3, 7.1.2.7.7, and 7.1.2.8.3."
@@ -91,7 +92,6 @@ ERROR,cabf.serverauth.cross_ca.extended_key_usage_extension_absent,Validates tha
 ERROR,cabf.serverauth.cross_ca.external_anyeku_present,Validates that the content of the extended key usage conforms to BR 7.1.2.2.4 and 7.1.2.2.5.: A prohibited element is present
 ERROR,cabf.serverauth.cross_ca.internal_with_anyeku_and_other_eku,Validates that the content of the extended key usage conforms to BR 7.1.2.2.4 and 7.1.2.2.5.: A required element is absent
 ERROR,cabf.serverauth.cross_ca.key_usage_extension_absent,Validates that the extensions conform with BR 7.1.2.2.3.: A required element is absent
-ERROR,cabf.serverauth.cross_ca.name_constraints_extension_present,Validates that the extensions conform with BR 7.1.2.2.3.: A prohibited element is present
 ERROR,cabf.serverauth.cross_ca.ocspsigning_eku_present,Validates that the content of the extended key usage conforms to BR 7.1.2.2.4 and 7.1.2.2.5.: A prohibited element is present
 ERROR,cabf.serverauth.cross_ca.serverauth_eku_absent,Validates that the content of the extended key usage conforms to BR 7.1.2.2.4 and 7.1.2.2.5.: A required element is absent
 ERROR,cabf.serverauth.cross_ca.subject_key_identifier_extension_absent,Validates that the extensions conform with BR 7.1.2.2.3.: A required element is absent
@@ -122,12 +122,20 @@ ERROR,cabf.serverauth.non_tls_ca.precertsigning_eku_present,: A prohibited eleme
 ERROR,cabf.serverauth.non_tls_ca.serverauth_eku_present,: A prohibited element is present
 ERROR,cabf.serverauth.ocsp_responder.authority_key_identifier_extension_absent,Validates that the included extensions conform with BR 7.1.2.8.2.: A required element is absent
 ERROR,cabf.serverauth.ocsp_responder.basic_constraints_ca_bit_set,Validates that the basic constraints extension value conforms to BR 7.1.2.8.4.
-ERROR,cabf.serverauth.ocsp_responder.certificate_policies_extension_present,Validates that the included extensions conform with BR 7.1.2.8.2.: A prohibited element is present
+ERROR,cabf.serverauth.ocsp_responder.critical_authority_info_access_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.critical_authority_key_identifier_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.critical_certificate_policies_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.critical_crl_distribution_points_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.critical_ocsp_nocheck_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.critical_sct_list_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.critical_subject_key_identifier_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
 ERROR,cabf.serverauth.ocsp_responder.crl_distribution_points_extension_present,Validates that the included extensions conform with BR 7.1.2.8.2.: A prohibited element is present
 ERROR,cabf.serverauth.ocsp_responder.digitalsignature_bit_missing,Validates that the content of the key usage extension conforms with BR 7.1.2.8.7.
 ERROR,cabf.serverauth.ocsp_responder.extended_key_usage_extension_absent,Validates that the included extensions conform with BR 7.1.2.8.2.: A required element is absent
 ERROR,cabf.serverauth.ocsp_responder.key_usage_extension_absent,Validates that the included extensions conform with BR 7.1.2.8.2.: A required element is absent
 ERROR,cabf.serverauth.ocsp_responder.name_constraints_extension_present,Validates that the included extensions conform with BR 7.1.2.8.2.: A prohibited element is present
+ERROR,cabf.serverauth.ocsp_responder.non_critical_basic_constraints_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
+ERROR,cabf.serverauth.ocsp_responder.non_critical_key_usage_extension,Validates that the criticality of all extensions conforms with BR 7.1.2.8.2.
 ERROR,cabf.serverauth.ocsp_responder.ocsp_nocheck_extension_absent,Validates that the included extensions conform with BR 7.1.2.8.2.: A required element is absent
 ERROR,cabf.serverauth.ocsp_responder.ocspsigning_eku_absent,Validates that the extended key usage value conforms to BR 7.1.2.8.5.: A required element is absent
 ERROR,cabf.serverauth.ocsp_responder.prohibited_ku_present,Validates that the content of the key usage extension conforms with BR 7.1.2.8.7.
@@ -161,7 +169,6 @@ ERROR,cabf.serverauth.root_subject_issuer_name_encoding_not_equal,"Validates tha
 ERROR,cabf.serverauth.root_validity_period_too_long,Validates that the validity period conforms with BR 7.1.2.1.1.
 ERROR,cabf.serverauth.root_validity_period_too_short,Validates that the validity period conforms with BR 7.1.2.1.1.
 ERROR,cabf.serverauth.subscriber.anyeku_eku_present,Validates that the content of the extended key usage extension conforms with BR 7.1.2.7.10.: A prohibited element is present
-ERROR,cabf.serverauth.subscriber.authority_info_access_extension_absent,Validates that the included extensions conform with BR 7.1.2.7.6.: A required element is absent
 ERROR,cabf.serverauth.subscriber.authority_key_identifier_extension_absent,Validates that the included extensions conform with BR 7.1.2.7.6.: A required element is absent
 ERROR,cabf.serverauth.subscriber.certificate_policies_extension_absent,Validates that the included extensions conform with BR 7.1.2.7.6.: A required element is absent
 ERROR,cabf.serverauth.subscriber.codesigning_eku_present,Validates that the content of the extended key usage extension conforms with BR 7.1.2.7.10.: A prohibited element is present
@@ -261,6 +268,7 @@ ERROR,pkix.utctime_incorrect_syntax,RFC 5280 4.1.2.5.1:
 ERROR,pkix.validity_period_end_value_missing,"RFC 5280 4.1.2.5: "" The field is represented as a SEQUENCE of two dates: the date on which the certificate validity period begins (notBefore) and the date on which the certificate validity period ends (notAfter)."" Seeing this error when linting certificates is not possible due required inclusion of notAfter, but may be seen when linting CRLs or OCSP responses."
 ERROR,pkix.wrong_time_useful_type,"RFC 5280 4.1.2.5: ""CAs conforming to this profile MUST always encode certificate validity dates through the year 2049 as UTCTime; certificate validity dates in 2050 or later MUST be encoded as GeneralizedTime."""
 WARNING,cabf.ecdsa_key_validation_failed,"BR 6.1.6: ""For ECDSA key pairs: the CA SHOULD confirm the validity of all keys using either the ECC Full Public Key Validation Routine or the ECC Partial Public Key Validation Routine. """
+WARNING,cabf.ecdsa_private_key_too_small,"BR 6.1.1.3: ""The CA SHALL reject a certificate request if one or more of the following conditions are met: [...] 2. There is clear evidence that the specific method used to generate the Private Key was flawed"""
 WARNING,cabf.ev_guidelines.common_name_attribute_present,Validates that the content of the subject conforms to EVG 9.2.: A discouraged element is present
 WARNING,cabf.rsa_exponent_not_in_recommended_range,"BR 6.1.6: ""Additionally, the public exponent SHOULD be in the range between 2^16 + 1 and 2^256 ? 1. The modulus SHOULD also have the following characteristics: an odd number, not the power of a prime, and have no factors smaller than 752."""
 WARNING,cabf.rsa_modulus_has_small_prime_factor,"BR 6.1.6: ""Additionally, the public exponent SHOULD be in the range between 2^16 + 1 and 2^256 ? 1. The modulus SHOULD also have the following characteristics: an odd number, not the power of a prime, and have no factors smaller than 752."""
@@ -290,6 +298,7 @@ WARNING,cabf.serverauth.iv.unknown_attribute_present,Validates that the content 
 WARNING,cabf.serverauth.name_constraints_dirname_in_excluded_subtrees,Validates that each subtree of a name constraints extension conforms with BR 7.1.2.10.8.
 WARNING,cabf.serverauth.name_constraints_discouraged_name_type,Validates that each subtree of a name constraints extension conforms with BR 7.1.2.10.8.
 WARNING,cabf.serverauth.ocsp_responder.authority_info_access_extension_present,Validates that the included extensions conform with BR 7.1.2.8.2.: A discouraged element is present
+WARNING,cabf.serverauth.ocsp_responder.certificate_policies_extension_present,Validates that the included extensions conform with BR 7.1.2.8.2.: A discouraged element is present
 WARNING,cabf.serverauth.ocsp_responder.ocsp_aia_access_method_present,Validates that the content of the AIA extension conforms with BR 7.1.2.8.3.: A discouraged element is present
 WARNING,cabf.serverauth.ocsp_responder.subject_key_identifier_extension_absent,Validates that the included extensions conform with BR 7.1.2.8.2.: A recommended element is absent
 WARNING,cabf.serverauth.ocsp_responder.unknown_extension_present,Validates that the included extensions conform with BR 7.1.2.8.2.: A discouraged element is present
@@ -301,6 +310,7 @@ WARNING,cabf.serverauth.root.authority_key_identifier_extension_absent,Validates
 WARNING,cabf.serverauth.root.certificate_policies_extension_present,Validates that the included extensions conform to BR 7.1.2.1.2.: A discouraged element is present
 WARNING,cabf.serverauth.root.unknown_extension_present,Validates that the included extensions conform to BR 7.1.2.1.2.: A discouraged element is present
 WARNING,cabf.serverauth.root_basic_constraints_pathlenconstraint_present,Validates that the content of the basic constraints extension conforms to BR 7.1.2.1.4.
+WARNING,cabf.serverauth.subscriber.authority_info_access_extension_absent,Validates that the included extensions conform with BR 7.1.2.7.6.: A recommended element is absent
 WARNING,cabf.serverauth.subscriber.ca_issuers_aia_access_method_absent,Validates that AIA access methods conform to BR 7.1.2.10.3.: A recommended element is absent
 WARNING,cabf.serverauth.subscriber.key_usage_extension_absent,Validates that the included extensions conform with BR 7.1.2.7.6.: A recommended element is absent
 WARNING,cabf.serverauth.subscriber.subject_key_identifier_extension_present,Validates that the included extensions conform with BR 7.1.2.7.6.: A discouraged element is present

@@ -187,6 +187,7 @@ def create_subject_name_validators() -> List[validation.Validator]:
         serverauth_name.ServerauthRelativeDistinguishedNameContainsOneElementValidator(),
         cabf_name.SignificantAttributeValueValidator(),
         cabf_name.HTMLEntitiesValidator(),
+        cabf_name.PlaceNameStructuredDataValidator(),
     ]
 
 
@@ -399,6 +400,7 @@ def create_ocsp_extension_validator_container(additional_validators=None):
             serverauth_ocsp.OcspAuthorityInformationAccessAccessMethodPresenceValidator(),
             serverauth_ocsp.OcspResponderKeyUsageValidator(),
             serverauth_ocsp.OcspBasicConstraintsValidator(),
+            serverauth_ocsp.OcspExtensionCriticalityValidator(),
         ]
     )
 

@@ -2,6 +2,34 @@
 
 All notable changes to this project from version 0.9.3 onwards are documented in this file.
 
+## 0.13.5 - 2026-11-30
+
+### New features/enhancements
+
+- Add support for S/MIME BR ballot SMC018 EKU sunset (#222)
+- Update TLS BR version to 2.3.1 and allow Name Constraints extension in Cross-CA certificates (#220)
+- Update OCSP Responder Certificate Policies extension presence to SHOULD NOT (#221)
+- Update Subscriber Authority Information Access extension presence to SHOULD (#218)
+- Scope the CI token and pin the workflow actions by commit (#216 - implemented by @Totara-thib)
+
+### Fixes
+
+- Update `registrationStateOrProvince` minimum size constraint to 1 in `CABFOrganizationIdentifier` (#217)
+
+## 0.13.4 - 2026-11-11
+
+### New features/enhancements
+
+- Add validation of consistency between the EV organizationIdentifier and jurisdiction attributes (#203)
+- Add support for TS 119 312 small key sunset (#201)
+- Add support for PSD2 augmenting QNCP-w-gen profiles and additional TS 119 495 role and NCA validations (#205)
+- Add OCSP Responder extension criticality validator (#210 - implemented by @ChyaHungTsai)
+- Add check for ECDSA keys with small private keys (#211 - implemented by @Kaus1ubh)
+
+### Fixes
+
+- Add ECDSA P-521 SPKI and ECDSA with SHA-512 signature algorithm encodings to S/MIME allowed encodings (#208)
+
 ## 0.13.3 - 2026-04-23
 
 ### New features/enhancements
